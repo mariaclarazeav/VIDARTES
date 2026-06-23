@@ -1,0 +1,1299 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ZEAL × VIDARTES — Propuesta Comercial</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --cream: #EDEBDD;
+      --red: #810100;
+      --dark-red: #630000;
+      --noir: #1B1717;
+      --gold: #C9A84C;
+      --gold-light: #E8C96B;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--noir);
+      color: var(--cream);
+      font-family: 'Inter', sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* ─── FLOATING CARDS BACKGROUND ─── */
+    .bg-cards {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .bg-card {
+      position: absolute;
+      width: 60px;
+      height: 84px;
+      border-radius: 8px;
+      border: 1px solid rgba(129,1,0,0.3);
+      background: rgba(27,23,23,0.8);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      opacity: 0;
+      animation: floatCard linear infinite;
+    }
+
+    @keyframes floatCard {
+      0%   { opacity: 0; transform: translateY(110vh) rotate(0deg); }
+      10%  { opacity: 0.15; }
+      90%  { opacity: 0.15; }
+      100% { opacity: 0; transform: translateY(-20vh) rotate(360deg); }
+    }
+
+    /* ─── HERO ─── */
+    #hero {
+      position: relative;
+      z-index: 1;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 60px 24px 80px;
+      background: radial-gradient(ellipse at 50% 0%, rgba(129,1,0,0.35) 0%, transparent 70%);
+    }
+
+    .confidential-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(129,1,0,0.2);
+      border: 1px solid rgba(129,1,0,0.4);
+      border-radius: 100px;
+      padding: 6px 18px;
+      font-size: 11px;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      color: rgba(237,235,221,0.7);
+      margin-bottom: 40px;
+      animation: fadeInDown 0.8s ease forwards;
+    }
+
+    .hero-logos {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      margin-bottom: 48px;
+      animation: fadeInDown 1s ease 0.2s both;
+    }
+
+    .zeal-logo-wrap {
+      width: 72px;
+      height: 72px;
+      border-radius: 14px;
+      background: var(--dark-red);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 30px rgba(129,1,0,0.6);
+    }
+
+    .zeal-logo-wrap svg {
+      width: 44px;
+      height: 44px;
+    }
+
+    .x-divider {
+      font-size: 22px;
+      color: var(--gold);
+      font-family: 'Playfair Display', serif;
+      opacity: 0.8;
+    }
+
+    .vidartes-logo-wrap {
+      background: rgba(237,235,221,0.07);
+      border: 1px solid rgba(237,235,221,0.15);
+      border-radius: 14px;
+      padding: 10px 20px;
+      font-family: 'Playfair Display', serif;
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: 3px;
+      color: var(--cream);
+    }
+
+    .hero-eyebrow {
+      font-size: 11px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 16px;
+      animation: fadeInUp 1s ease 0.4s both;
+    }
+
+    .hero-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(42px, 8vw, 96px);
+      font-weight: 900;
+      line-height: 0.95;
+      margin-bottom: 24px;
+      animation: fadeInUp 1s ease 0.5s both;
+    }
+
+    .hero-title .line-red { color: var(--red); display: block; }
+    .hero-title .line-gold {
+      background: linear-gradient(135deg, var(--gold-light), var(--gold));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      display: block;
+    }
+
+    .hero-sub {
+      max-width: 560px;
+      font-size: 17px;
+      line-height: 1.7;
+      color: rgba(237,235,221,0.7);
+      margin-bottom: 52px;
+      animation: fadeInUp 1s ease 0.6s both;
+    }
+
+    .hero-cta {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+      justify-content: center;
+      animation: fadeInUp 1s ease 0.7s both;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--red), var(--dark-red));
+      color: var(--cream);
+      border: none;
+      padding: 16px 36px;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 24px rgba(129,1,0,0.5);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 36px rgba(129,1,0,0.7);
+    }
+
+    .btn-secondary {
+      background: transparent;
+      color: var(--cream);
+      border: 1px solid rgba(237,235,221,0.3);
+      padding: 16px 36px;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 500;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      transition: all 0.3s ease;
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--gold);
+      color: var(--gold);
+    }
+
+    .hero-scroll {
+      position: absolute;
+      bottom: 32px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      opacity: 0.4;
+      animation: bounce 2s ease-in-out infinite;
+    }
+
+    .hero-scroll span { font-size: 10px; letter-spacing: 2px; text-transform: uppercase; }
+
+    @keyframes bounce {
+      0%, 100% { transform: translateX(-50%) translateY(0); }
+      50% { transform: translateX(-50%) translateY(8px); }
+    }
+
+    /* ─── SUITS DIVIDER ─── */
+    .suits-divider {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 24px;
+      padding: 24px 0;
+      position: relative;
+      z-index: 1;
+    }
+
+    .suits-divider span {
+      font-size: 20px;
+      opacity: 0.2;
+    }
+
+    .suits-divider span.active { opacity: 0.7; color: var(--red); }
+    .suits-divider::before,
+    .suits-divider::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(129,1,0,0.3), transparent);
+      max-width: 200px;
+    }
+
+    /* ─── SECTION ─── */
+    section {
+      position: relative;
+      z-index: 1;
+    }
+
+    .section-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 80px 24px;
+    }
+
+    .section-label {
+      font-size: 10px;
+      letter-spacing: 3.5px;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 12px;
+    }
+
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(32px, 5vw, 52px);
+      font-weight: 700;
+      line-height: 1.1;
+      margin-bottom: 24px;
+    }
+
+    /* ─── WHY ZEAL ─── */
+    #why {
+      background: linear-gradient(180deg, var(--noir) 0%, rgba(99,0,0,0.08) 50%, var(--noir) 100%);
+    }
+
+    .why-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 48px;
+      align-items: center;
+    }
+
+    .why-text p {
+      font-size: 17px;
+      line-height: 1.8;
+      color: rgba(237,235,221,0.75);
+      margin-bottom: 24px;
+    }
+
+    .why-text p strong {
+      color: var(--cream);
+      font-weight: 600;
+    }
+
+    .why-pillars {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .pillar {
+      background: rgba(237,235,221,0.04);
+      border: 1px solid rgba(237,235,221,0.08);
+      border-radius: 12px;
+      padding: 20px;
+      transition: all 0.3s ease;
+    }
+
+    .pillar:hover {
+      background: rgba(129,1,0,0.12);
+      border-color: rgba(129,1,0,0.3);
+      transform: translateY(-4px);
+    }
+
+    .pillar-icon { font-size: 26px; margin-bottom: 10px; }
+    .pillar h4 { font-size: 14px; font-weight: 600; margin-bottom: 6px; }
+    .pillar p { font-size: 12px; color: rgba(237,235,221,0.5); line-height: 1.6; }
+
+    /* ─── PLANS ─── */
+    #plans {
+      background: var(--noir);
+    }
+
+    .plans-header {
+      text-align: center;
+      margin-bottom: 60px;
+    }
+
+    .plans-header .section-title span {
+      background: linear-gradient(135deg, var(--gold-light), var(--gold));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .plans-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 32px;
+      align-items: start;
+    }
+
+    /* ─── PLAYING CARD STYLE ─── */
+    .plan-card {
+      position: relative;
+      border-radius: 20px;
+      overflow: hidden;
+      transition: transform 0.4s ease, box-shadow 0.4s ease;
+      cursor: pointer;
+    }
+
+    .plan-card:hover {
+      transform: translateY(-12px) rotate(-1deg);
+    }
+
+    .plan-card.featured {
+      transform: scale(1.03);
+    }
+
+    .plan-card.featured:hover {
+      transform: scale(1.03) translateY(-12px) rotate(1deg);
+    }
+
+    .card-corner {
+      position: absolute;
+      font-family: 'Playfair Display', serif;
+      font-weight: 900;
+      line-height: 1;
+      z-index: 2;
+    }
+
+    .card-corner.top-left {
+      top: 16px;
+      left: 20px;
+      text-align: left;
+    }
+
+    .card-corner.bottom-right {
+      bottom: 16px;
+      right: 20px;
+      text-align: right;
+      transform: rotate(180deg);
+    }
+
+    .corner-value { font-size: 28px; display: block; }
+    .corner-suit { font-size: 18px; display: block; line-height: 1; }
+
+    /* SPARK CARD */
+    .card-spark {
+      background: linear-gradient(145deg, #1e1414 0%, var(--noir) 100%);
+      border: 1px solid rgba(129,1,0,0.4);
+      box-shadow: 0 20px 60px rgba(0,0,0,0.5), inset 0 1px 0 rgba(237,235,221,0.05);
+    }
+
+    .card-spark .card-corner { color: rgba(237,235,221,0.6); }
+    .card-spark .corner-suit { color: var(--red); }
+
+    /* ESENCIAL CARD */
+    .card-esencial {
+      background: linear-gradient(145deg, var(--dark-red) 0%, var(--red) 60%, #9a0101 100%);
+      border: 1px solid rgba(201,168,76,0.3);
+      box-shadow: 0 20px 60px rgba(129,1,0,0.4), 0 0 60px rgba(201,168,76,0.1);
+    }
+
+    .card-esencial .card-corner { color: rgba(237,235,221,0.9); }
+    .card-esencial .corner-suit { color: var(--gold-light); }
+
+    .card-body {
+      padding: 24px 28px 32px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .card-header-area {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 28px;
+      margin-top: 44px;
+    }
+
+    .card-badge {
+      font-size: 9px;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      padding: 5px 12px;
+      border-radius: 100px;
+    }
+
+    .badge-spark {
+      background: rgba(237,235,221,0.08);
+      border: 1px solid rgba(237,235,221,0.15);
+      color: rgba(237,235,221,0.6);
+    }
+
+    .badge-esencial {
+      background: rgba(201,168,76,0.15);
+      border: 1px solid rgba(201,168,76,0.35);
+      color: var(--gold-light);
+    }
+
+    .card-suit-big {
+      font-size: 48px;
+      line-height: 1;
+      opacity: 0.12;
+      position: absolute;
+      right: 28px;
+      top: 60px;
+    }
+
+    .card-plan-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 13px;
+      font-weight: 400;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      opacity: 0.6;
+      margin-bottom: 6px;
+    }
+
+    .card-price-wrap {
+      display: flex;
+      align-items: baseline;
+      gap: 6px;
+    }
+
+    .card-price {
+      font-family: 'Playfair Display', serif;
+      font-size: 42px;
+      font-weight: 900;
+      line-height: 1;
+    }
+
+    .card-price-period {
+      font-size: 13px;
+      opacity: 0.6;
+    }
+
+    .card-tagline {
+      font-size: 13px;
+      line-height: 1.6;
+      opacity: 0.65;
+      margin: 12px 0 28px;
+      padding-bottom: 24px;
+      border-bottom: 1px solid rgba(237,235,221,0.1);
+    }
+
+    .card-section-label {
+      font-size: 9px;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      opacity: 0.4;
+      margin-bottom: 12px;
+    }
+
+    .features-list {
+      list-style: none;
+      margin-bottom: 20px;
+    }
+
+    .features-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 13px;
+      line-height: 1.5;
+      padding: 5px 0;
+      color: rgba(237,235,221,0.8);
+    }
+
+    .feat-icon {
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 9px;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .feat-icon-spark {
+      background: rgba(129,1,0,0.3);
+      color: rgba(237,235,221,0.7);
+    }
+
+    .feat-icon-esencial {
+      background: rgba(201,168,76,0.2);
+      color: var(--gold-light);
+    }
+
+    .not-included {
+      font-size: 11px;
+      color: rgba(237,235,221,0.3);
+      line-height: 1.6;
+      margin: 12px 0 24px;
+      padding: 12px;
+      border-radius: 8px;
+      background: rgba(0,0,0,0.2);
+      border-left: 2px solid rgba(237,235,221,0.1);
+    }
+
+    .argument-box {
+      padding: 14px 16px;
+      border-radius: 10px;
+      margin-bottom: 24px;
+      font-size: 12px;
+      line-height: 1.6;
+      font-style: italic;
+    }
+
+    .argument-spark {
+      background: rgba(129,1,0,0.15);
+      border: 1px solid rgba(129,1,0,0.2);
+      color: rgba(237,235,221,0.7);
+    }
+
+    .argument-esencial {
+      background: rgba(201,168,76,0.1);
+      border: 1px solid rgba(201,168,76,0.2);
+      color: rgba(237,235,221,0.8);
+    }
+
+    .btn-select-plan {
+      width: 100%;
+      padding: 16px;
+      border: none;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      cursor: pointer;
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      transition: all 0.3s ease;
+    }
+
+    .btn-spark {
+      background: linear-gradient(135deg, var(--red), var(--dark-red));
+      color: var(--cream);
+      box-shadow: 0 4px 20px rgba(129,1,0,0.4);
+    }
+
+    .btn-spark:hover {
+      box-shadow: 0 8px 32px rgba(129,1,0,0.6);
+      transform: translateY(-2px);
+    }
+
+    .btn-esencial {
+      background: linear-gradient(135deg, var(--gold), #a0752e);
+      color: var(--noir);
+      box-shadow: 0 4px 20px rgba(201,168,76,0.3);
+    }
+
+    .btn-esencial:hover {
+      box-shadow: 0 8px 32px rgba(201,168,76,0.5);
+      transform: translateY(-2px);
+    }
+
+    /* ─── CONDITIONS ─── */
+    #conditions {
+      background: linear-gradient(180deg, var(--noir) 0%, rgba(99,0,0,0.06) 50%, var(--noir) 100%);
+    }
+
+    .conditions-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 20px;
+      margin-top: 48px;
+    }
+
+    .condition-item {
+      text-align: center;
+      padding: 32px 20px;
+      border-radius: 14px;
+      background: rgba(237,235,221,0.03);
+      border: 1px solid rgba(237,235,221,0.07);
+      transition: all 0.3s ease;
+    }
+
+    .condition-item:hover {
+      background: rgba(129,1,0,0.08);
+      border-color: rgba(129,1,0,0.2);
+    }
+
+    .condition-icon { font-size: 28px; margin-bottom: 14px; }
+    .condition-item h4 { font-size: 14px; font-weight: 600; margin-bottom: 8px; }
+    .condition-item p { font-size: 12px; color: rgba(237,235,221,0.5); line-height: 1.6; }
+
+    /* ─── NEXT STEP ─── */
+    #next {
+      background: var(--noir);
+    }
+
+    .next-inner {
+      max-width: 700px;
+      margin: 0 auto;
+      text-align: center;
+      padding: 100px 24px;
+    }
+
+    .next-card {
+      background: linear-gradient(145deg, rgba(129,1,0,0.15), rgba(99,0,0,0.08));
+      border: 1px solid rgba(129,1,0,0.25);
+      border-radius: 24px;
+      padding: 60px 48px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .next-card::before {
+      content: '♦';
+      position: absolute;
+      font-size: 280px;
+      color: rgba(129,1,0,0.04);
+      top: -60px;
+      right: -40px;
+      line-height: 1;
+      pointer-events: none;
+    }
+
+    .next-card .section-label { margin-bottom: 20px; }
+
+    .next-card h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(28px, 4vw, 42px);
+      font-weight: 700;
+      line-height: 1.2;
+      margin-bottom: 16px;
+    }
+
+    .next-card p {
+      font-size: 16px;
+      color: rgba(237,235,221,0.65);
+      line-height: 1.7;
+      margin-bottom: 40px;
+    }
+
+    .next-actions {
+      display: flex;
+      gap: 16px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .contact-chips {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-top: 28px;
+    }
+
+    .chip {
+      background: rgba(237,235,221,0.06);
+      border: 1px solid rgba(237,235,221,0.12);
+      border-radius: 100px;
+      padding: 8px 18px;
+      font-size: 12px;
+      color: rgba(237,235,221,0.6);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* ─── FOOTER ─── */
+    footer {
+      position: relative;
+      z-index: 1;
+      border-top: 1px solid rgba(237,235,221,0.06);
+      padding: 40px 24px;
+      text-align: center;
+    }
+
+    .footer-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .footer-logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .footer-logo-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 8px;
+      background: var(--dark-red);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .footer-logo-icon svg { width: 22px; height: 22px; }
+
+    .footer-logo span {
+      font-family: 'Playfair Display', serif;
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: 1px;
+    }
+
+    footer p {
+      font-size: 12px;
+      color: rgba(237,235,221,0.25);
+    }
+
+    .suits-footer {
+      display: flex;
+      gap: 16px;
+      opacity: 0.15;
+      font-size: 16px;
+    }
+
+    /* ─── ANIMATIONS ─── */
+    @keyframes fadeInDown {
+      from { opacity: 0; transform: translateY(-20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .reveal-delay-1 { transition-delay: 0.1s; }
+    .reveal-delay-2 { transition-delay: 0.2s; }
+    .reveal-delay-3 { transition-delay: 0.3s; }
+    .reveal-delay-4 { transition-delay: 0.4s; }
+
+    /* ─── RESPONSIVE ─── */
+    @media (max-width: 768px) {
+      .why-grid, .plans-grid { grid-template-columns: 1fr; gap: 24px; }
+      .plan-card.featured { transform: none; }
+      .plan-card.featured:hover { transform: translateY(-8px); }
+      .next-card { padding: 36px 24px; }
+      .next-card::before { font-size: 160px; }
+      .why-pillars { grid-template-columns: 1fr 1fr; }
+    }
+
+    @media (max-width: 480px) {
+      .why-pillars { grid-template-columns: 1fr; }
+      .card-price { font-size: 34px; }
+      .hero-logos { gap: 12px; }
+    }
+
+    /* ─── GLOW PULSE ─── */
+    .glow-pulse {
+      animation: glowPulse 3s ease-in-out infinite;
+    }
+
+    @keyframes glowPulse {
+      0%, 100% { box-shadow: 0 0 30px rgba(129,1,0,0.4); }
+      50% { box-shadow: 0 0 60px rgba(129,1,0,0.8), 0 0 100px rgba(129,1,0,0.3); }
+    }
+
+    /* WPP Icon */
+    .wpp-icon {
+      width: 20px;
+      height: 20px;
+      fill: currentColor;
+      flex-shrink: 0;
+    }
+  </style>
+</head>
+<body>
+
+<!-- FLOATING BG CARDS -->
+<div class="bg-cards" id="bgCards"></div>
+
+<!-- ═══════════════════════ HERO ═══════════════════════ -->
+<section id="hero">
+  <div class="confidential-badge">
+    ♠ Confidencial · Junio 2026 ♠
+  </div>
+
+  <div class="hero-logos">
+    <div class="zeal-logo-wrap glow-pulse">
+      <!-- Z Logo SVG -->
+      <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="56" cy="14" r="8" fill="white"/>
+        <path d="M20 28 L80 28 L30 72 L80 72" stroke="white" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+      </svg>
+    </div>
+    <span class="x-divider">×</span>
+    <div class="vidartes-logo-wrap">VIDARTES</div>
+  </div>
+
+  <p class="hero-eyebrow">Propuesta Comercial · Marketing &amp; Producción Audiovisual</p>
+
+  <h1 class="hero-title">
+    <span class="line-red">Tu marca merece</span>
+    <span>jugar en</span>
+    <span class="line-gold">las grandes ligas</span>
+  </h1>
+
+  <p class="hero-sub">
+    Estrategia senior, producción audiovisual cinematográfica y ejecución digital completa —
+    sin nómina, sin rotación, sin costos ocultos.
+    <strong style="color:var(--cream);">ZEAL</strong> es tu área de marketing externa, lista desde el día 1.
+  </p>
+
+  <div class="hero-cta">
+    <a href="#plans" class="btn-primary">
+      ♠ Ver propuestas
+    </a>
+    <a href="#why" class="btn-secondary">
+      ¿Por qué ZEAL?
+    </a>
+  </div>
+
+  <div class="hero-scroll">
+    <span>Scroll</span>
+    <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+      <path d="M10 4v12M4 10l6 6 6-6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+    </svg>
+  </div>
+</section>
+
+<div class="suits-divider">
+  <span>♠</span><span class="active">♥</span><span>♦</span><span class="active">♣</span><span>♠</span>
+</div>
+
+<!-- ═══════════════════════ WHY ZEAL ═══════════════════════ -->
+<section id="why">
+  <div class="section-inner">
+    <div class="why-grid">
+      <div class="why-text reveal">
+        <p class="section-label">Por qué ZEAL</p>
+        <h2 class="section-title">
+          No contratas<br/>una agencia.<br/>
+          <span style="color:var(--red)">Activas un área.</span>
+        </h2>
+        <p>
+          Vidartes no es un negocio más. Es una marca con un estándar propio, una identidad definida
+          y una promesa real hacia sus clientes. <strong>El problema no es el servicio —
+          el problema es que la comunicación visual y digital todavía no está al nivel
+          de lo que ya entregan adentro.</strong>
+        </p>
+        <p>
+          ZEAL entra como tu área de marketing externa: sin nómina,
+          sin rotación, sin costos ocultos. <strong>Estrategia senior,
+          producción con estándar cinematográfico y ejecución digital completa.</strong>
+        </p>
+        <a href="https://wa.me/573232427734?text=Hola%20ZEAL%20%F0%9F%91%8B%20Quiero%20saber%20m%C3%A1s%20sobre%20lo%20que%20pueden%20hacer%20por%20Vidartes." class="btn-primary" style="width:fit-content; margin-top:8px;">
+          <svg class="wpp-icon" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          Hablemos
+        </a>
+      </div>
+
+      <div class="why-pillars reveal reveal-delay-2">
+        <div class="pillar">
+          <div class="pillar-icon">♠</div>
+          <h4>Estrategia Senior</h4>
+          <p>Brief de concepto, mensajes clave y calendario editorial alineado a tu ciclo de negocio.</p>
+        </div>
+        <div class="pillar">
+          <div class="pillar-icon">♥</div>
+          <h4>Producción Cinematográfica</h4>
+          <p>Equipo técnico propio — cámara, luces, sonido — con estándar audiovisual premium.</p>
+        </div>
+        <div class="pillar">
+          <div class="pillar-icon">♦</div>
+          <h4>Ejecución Digital</h4>
+          <p>Community management, email marketing, pauta y reportes mensuales de resultados.</p>
+        </div>
+        <div class="pillar">
+          <div class="pillar-icon">♣</div>
+          <h4>Sin Nómina</h4>
+          <p>Área de marketing completa operando desde el día 1, sin prestaciones ni rotación.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="suits-divider">
+  <span>♣</span><span class="active">♦</span><span>♥</span><span class="active">♠</span><span>♣</span>
+</div>
+
+<!-- ═══════════════════════ PLANS ═══════════════════════ -->
+<section id="plans">
+  <div class="section-inner">
+    <div class="plans-header reveal">
+      <p class="section-label">Elige tu jugada</p>
+      <h2 class="section-title">Dos cartas.<br/><span>Ambas ganadoras.</span></h2>
+      <p style="color:rgba(237,235,221,0.55); font-size:15px; margin-top:12px; max-width:480px; margin-inline:auto; line-height:1.7;">
+        Cada plan es una apuesta por el crecimiento de tu marca. La pregunta es: ¿qué mano quieres jugar?
+      </p>
+    </div>
+
+    <div class="plans-grid">
+
+      <!-- SPARK CARD -->
+      <div class="plan-card card-spark reveal reveal-delay-1">
+        <div class="card-corner top-left">
+          <span class="corner-value">J</span>
+          <span class="corner-suit">♠</span>
+        </div>
+        <div class="card-corner bottom-right">
+          <span class="corner-value">J</span>
+          <span class="corner-suit">♠</span>
+        </div>
+        <div class="card-suit-big">♠</div>
+
+        <div class="card-body">
+          <div class="card-header-area">
+            <span class="card-badge badge-spark">Paquete 01</span>
+          </div>
+
+          <p class="card-plan-name">Zeal Spark</p>
+          <div class="card-price-wrap">
+            <span class="card-price">$1.200.000</span>
+            <span class="card-price-period">/ mes</span>
+          </div>
+          <p class="card-tagline">Presencia digital con co-producción audiovisual — para negocios que quieren contenido profesional consistente sin equipo de producción en locación cada mes.</p>
+
+          <p class="card-section-label">Estrategia</p>
+          <ul class="features-list">
+            <li>
+              <span class="feat-icon feat-icon-spark">✓</span>
+              Estrategia de contenido mensual con brief de concepto y mensajes clave
+            </li>
+            <li>
+              <span class="feat-icon feat-icon-spark">✓</span>
+              Calendario editorial alineado al ciclo del negocio
+            </li>
+          </ul>
+
+          <p class="card-section-label">Producción · Co-producción</p>
+          <ul class="features-list">
+            <li><span class="feat-icon feat-icon-spark">✓</span> Conceptualización de marca y propuesta estética</li>
+            <li><span class="feat-icon feat-icon-spark">✓</span> Guiones y storytelling por pieza</li>
+            <li><span class="feat-icon feat-icon-spark">✓</span> Dirección ante cámara (tú grabas con instrucciones precisas)</li>
+            <li><span class="feat-icon feat-icon-spark">✓</span> Post-producción completa con hasta 3 correcciones</li>
+          </ul>
+
+          <p class="card-section-label">Entregables Mensuales</p>
+          <ul class="features-list">
+            <li><span class="feat-icon feat-icon-spark">✓</span> 12 publicaciones orgánicas (3 por semana)</li>
+            <li><span class="feat-icon feat-icon-spark">✓</span> Community management</li>
+            <li><span class="feat-icon feat-icon-spark">✓</span> Email marketing — hasta 2 campañas/mes</li>
+            <li><span class="feat-icon feat-icon-spark">✓</span> Reporte mensual de resultados</li>
+          </ul>
+
+          <div class="not-included">
+            No incluye: rodaje con equipo ZEAL en locación · gestión de pauta · SEO · más de 1 red. Disponibles como add-ons.
+          </div>
+
+          <div class="argument-box argument-spark">
+            💡 Un editor freelance cuesta entre $500K–$1.2M, sin estrategia, sin comunidad gestionada, sin marca construida. Acá tienes todo por $1.2M.
+          </div>
+
+          <a
+            href="https://wa.me/573232427734?text=Hola%20ZEAL!%20%F0%9F%83%8F%20Estoy%20interesado%20en%20el%20*PAQUETE%2001%20%E2%80%94%20ZEAL%20SPARK*%20(%241.200.000%2Fmes).%20%0A%0APresencia%20digital%20con%20co-producci%C3%B3n%20audiovisual%2C%2012%20publicaciones%20mensuales%2C%20community%20management%20y%20email%20marketing.%20%0A%0AMe%20gustar%C3%ADa%20agendar%20una%20llamada%20para%20conocer%20m%C3%A1s%20detalles%20%F0%9F%99%8C"
+            class="btn-select-plan btn-spark"
+            target="_blank"
+          >
+            <svg class="wpp-icon" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+            Quiero el SPARK ♠
+          </a>
+        </div>
+      </div>
+
+      <!-- ESENCIAL CARD -->
+      <div class="plan-card card-esencial featured reveal reveal-delay-2">
+        <div class="card-corner top-left">
+          <span class="corner-value">A</span>
+          <span class="corner-suit">♥</span>
+        </div>
+        <div class="card-corner bottom-right">
+          <span class="corner-value">A</span>
+          <span class="corner-suit">♥</span>
+        </div>
+        <div class="card-suit-big">♥</div>
+
+        <div class="card-body">
+          <div class="card-header-area">
+            <span class="card-badge badge-esencial">★ Más Completo</span>
+          </div>
+
+          <p class="card-plan-name">Zeal Esencial</p>
+          <div class="card-price-wrap">
+            <span class="card-price">$1.800.000</span>
+            <span class="card-price-period">/ mes</span>
+          </div>
+          <p class="card-tagline">Marketing activo + producción completa en locación — para negocios que quieren delegar completamente su marketing con producción audiovisual ejecutada por el equipo ZEAL.</p>
+
+          <p class="card-section-label">Estrategia</p>
+          <ul class="features-list">
+            <li>
+              <span class="feat-icon feat-icon-esencial">✓</span>
+              Diagnóstico inicial + estrategia de marca (Mes 1): posicionamiento, mensajes clave, arquitectura de comunicación y plan de 90 días
+            </li>
+            <li>
+              <span class="feat-icon feat-icon-esencial">✓</span>
+              Estrategia de contenido mensual + 1 sesión estratégica/mes
+            </li>
+          </ul>
+
+          <p class="card-section-label">Producción · Equipo ZEAL en Locación</p>
+          <ul class="features-list">
+            <li><span class="feat-icon feat-icon-esencial">✓</span> Pre-producción: conceptualización, propuesta estética, guión y storytelling</li>
+            <li><span class="feat-icon feat-icon-esencial">✓</span> Dirección ante cámara</li>
+            <li><span class="feat-icon feat-icon-esencial">✓</span> <strong>Equipo técnico propio en tus instalaciones</strong> (cámara, luces, sonido)</li>
+            <li><span class="feat-icon feat-icon-esencial">✓</span> Post-producción completa con hasta 3 correcciones</li>
+          </ul>
+
+          <p class="card-section-label">Entregables Mensuales</p>
+          <ul class="features-list">
+            <li><span class="feat-icon feat-icon-esencial">✓</span> 16 publicaciones orgánicas (4 por semana)</li>
+            <li><span class="feat-icon feat-icon-esencial">✓</span> Community management</li>
+            <li><span class="feat-icon feat-icon-esencial">✓</span> Email marketing — hasta 2 campañas/mes</li>
+            <li><span class="feat-icon feat-icon-esencial">✓</span> Traficker — gestión de pauta en 1 plataforma</li>
+            <li><span class="feat-icon feat-icon-esencial">✓</span> Reporte mensual de resultados</li>
+          </ul>
+
+          <div class="not-included">
+            No incluye: SEO · CRM avanzado · más de 2 redes · dron, video institucional, fotografía de producto. Disponibles como add-ons.
+          </div>
+
+          <div class="argument-box argument-esencial">
+            💡 Un community manager en nómina cuesta $3M–$4.5M con prestaciones — sin producción, sin estrategia, sin diseño. Acá tienes el área completa operando desde el día 1.
+          </div>
+
+          <a
+            href="https://wa.me/573232427734?text=Hola%20ZEAL!%20%F0%9F%83%8F%20Estoy%20interesado%20en%20el%20*PAQUETE%2002%20%E2%80%94%20ZEAL%20ESENCIAL*%20(%241.800.000%2Fmes).%20%0A%0AMarketing%20activo%20con%20producci%C3%B3n%20completa%20en%20locaci%C3%B3n%2C%2016%20publicaciones%20mensuales%2C%20community%20management%2C%20email%20marketing%2C%20traficker%20y%20reporte%20mensual.%20%0A%0AMe%20gustar%C3%ADa%20agendar%20una%20llamada%20para%20conocer%20m%C3%A1s%20detalles%20%F0%9F%99%8C"
+            class="btn-select-plan btn-esencial"
+            target="_blank"
+          >
+            <svg class="wpp-icon" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+            Quiero el ESENCIAL ♥
+          </a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<div class="suits-divider">
+  <span>♥</span><span class="active">♣</span><span>♠</span><span class="active">♦</span><span>♥</span>
+</div>
+
+<!-- ═══════════════════════ CONDITIONS ═══════════════════════ -->
+<section id="conditions">
+  <div class="section-inner">
+    <div class="reveal" style="text-align:center; margin-bottom:8px;">
+      <p class="section-label">Las reglas del juego</p>
+      <h2 class="section-title" style="text-align:center;">Condiciones Comerciales</h2>
+    </div>
+
+    <div class="conditions-grid">
+      <div class="condition-item reveal reveal-delay-1">
+        <div class="condition-icon">💳</div>
+        <h4>Pago Anticipado</h4>
+        <p>Antes de iniciar operación cada mes. Sin sorpresas, sin deudas.</p>
+      </div>
+      <div class="condition-item reveal reveal-delay-2">
+        <div class="condition-icon">📅</div>
+        <h4>Mínimo 3 Meses</h4>
+        <p>El marketing real tarda en madurar. 3 meses es el piso para ver resultados reales.</p>
+      </div>
+      <div class="condition-item reveal reveal-delay-3">
+        <div class="condition-icon">📊</div>
+        <h4>Pauta Aparte</h4>
+        <p>La inversión publicitaria siempre es presupuesto del cliente — transparencia total.</p>
+      </div>
+      <div class="condition-item reveal reveal-delay-4">
+        <div class="condition-icon">✏️</div>
+        <h4>3 Correcciones</h4>
+        <p>Máximo 3 rondas de corrección por entrega audiovisual. Proceso limpio y ágil.</p>
+      </div>
+      <div class="condition-item reveal reveal-delay-1">
+        <div class="condition-icon">📝</div>
+        <h4>Extras por Escrito</h4>
+        <p>Los servicios extra se cotizan y aprueban por escrito antes de ejecutarse.</p>
+      </div>
+      <div class="condition-item reveal reveal-delay-2">
+        <div class="condition-icon">🤝</div>
+        <h4>Sin Costos Ocultos</h4>
+        <p>Lo que ves es lo que pagas. Todo el alcance está definido desde el inicio.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="suits-divider">
+  <span>♦</span><span class="active">♠</span><span>♣</span><span class="active">♥</span><span>♦</span>
+</div>
+
+<!-- ═══════════════════════ NEXT STEP ═══════════════════════ -->
+<section id="next">
+  <div class="next-inner">
+    <div class="next-card reveal">
+      <p class="section-label">Próximo paso</p>
+      <h2>30 minutos que pueden<br/>cambiar tu juego</h2>
+      <p>
+        Una llamada sin compromiso para entender dónde está Vidartes hoy
+        y qué paquete tiene más sentido según tu momento actual.
+        La mesa está servida — solo queda sentarse.
+      </p>
+
+      <div class="next-actions">
+        <a
+          href="https://wa.me/573232427734?text=Hola%20ZEAL!%20%F0%9F%91%8B%20Quiero%20conocer%20todos%20sus%20servicios%20y%20lo%20que%20pueden%20hacer%20por%20mi%20marca.%20%C2%BFPodemos%20agendar%20una%20llamada%3F"
+          class="btn-primary"
+          target="_blank"
+        >
+          <svg class="wpp-icon" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          Conoce todos nuestros servicios
+        </a>
+      </div>
+
+      <div class="contact-chips">
+        <div class="chip">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          +57 323 242 7734
+        </div>
+        <div class="chip">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          somoszealagency@gmail.com
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════ FOOTER ═══════════════════════ -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-logo">
+      <div class="footer-logo-icon">
+        <svg viewBox="0 0 100 100" fill="none">
+          <circle cx="56" cy="14" r="8" fill="white"/>
+          <path d="M20 28 L80 28 L30 72 L80 72" stroke="white" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+        </svg>
+      </div>
+      <span>żeal</span>
+    </div>
+    <div class="suits-footer">
+      <span>♠</span><span>♥</span><span>♦</span><span>♣</span>
+    </div>
+    <p>Propuesta Confidencial · ZEAL × VIDARTES · Junio 2026</p>
+    <p>© 2026 ZEAL Agency. Todos los derechos reservados.</p>
+  </div>
+</footer>
+
+<script>
+  /* ── FLOATING BG CARDS ── */
+  const suits = ['♠','♥','♦','♣'];
+  const container = document.getElementById('bgCards');
+  const count = 18;
+
+  for (let i = 0; i < count; i++) {
+    const card = document.createElement('div');
+    card.className = 'bg-card';
+    card.textContent = suits[Math.floor(Math.random() * suits.length)];
+
+    const isRed = card.textContent === '♥' || card.textContent === '♦';
+    card.style.color = isRed ? 'rgba(129,1,0,0.6)' : 'rgba(237,235,221,0.3)';
+
+    const left = Math.random() * 100;
+    const duration = 12 + Math.random() * 18;
+    const delay = Math.random() * 20;
+
+    card.style.left = left + '%';
+    card.style.animationDuration = duration + 's';
+    card.style.animationDelay = delay + 's';
+
+    container.appendChild(card);
+  }
+
+  /* ── SCROLL REVEAL ── */
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.12 });
+
+  reveals.forEach(el => observer.observe(el));
+
+  /* ── CARD HOVER SOUND EFFECT (visual only — tilt on hover) ── */
+  document.querySelectorAll('.plan-card').forEach(card => {
+    card.addEventListener('mousemove', (e) => {
+      const rect = card.getBoundingClientRect();
+      const x = (e.clientX - rect.left) / rect.width - 0.5;
+      const y = (e.clientY - rect.top) / rect.height - 0.5;
+      const isFeatured = card.classList.contains('featured');
+      const baseScale = isFeatured ? 1.03 : 1;
+      card.style.transform = `scale(${baseScale}) perspective(1000px) rotateY(${x * 10}deg) rotateX(${-y * 10}deg) translateY(-8px)`;
+    });
+
+    card.addEventListener('mouseleave', () => {
+      const isFeatured = card.classList.contains('featured');
+      card.style.transform = isFeatured ? 'scale(1.03)' : '';
+      card.style.transition = 'transform 0.5s ease';
+    });
+
+    card.addEventListener('mouseenter', () => {
+      card.style.transition = 'transform 0.1s ease';
+    });
+  });
+</script>
+
+</body>
+</html>
